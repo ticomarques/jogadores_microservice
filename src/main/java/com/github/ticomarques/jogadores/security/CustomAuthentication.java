@@ -1,0 +1,58 @@
+package com.github.ticomarques.jogadores.security;
+
+import com.github.ticomarques.jogadores.model.Jogador;
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+
+import java.util.Collection;
+import java.util.List;
+import java.util.stream.Collectors;
+
+@RequiredArgsConstructor
+@Getter
+public class CustomAuthentication implements Authentication {
+
+    private final Jogador jogador;
+
+    @Override
+    public Collection<GrantedAuthority> getAuthorities() {
+        return this.jogador
+                .getRoles()
+                .stream()
+                .map(SimpleGrantedAuthority::new)
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    public Object getCredentials() {
+        return null;
+    }
+
+    @Override
+    public Object getDetails() {
+        return jogador;
+    }
+
+    @Override
+    public Object getPrincipal() {
+        return jogador;
+    }
+
+    @Override
+    public boolean isAuthenticated() {
+        return true;
+    }
+
+    @Override
+    public void setAuthenticated(boolean isAuthenticated) throws IllegalArgumentException {
+
+    }
+
+    @Override
+    public String getName() {
+        return jogador.getLogin();
+    }
+}
